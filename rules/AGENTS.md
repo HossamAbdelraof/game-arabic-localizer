@@ -22,6 +22,7 @@ Follow these rules whenever the user asks to localize, Arabize, or build an Arab
    - Wrap text logically **per UI container width** (e.g., ~24 chars + `<align=right>` for narrow shop/tool/inventory boxes; ~38 chars for wide dialogue boxes) across multiple lines **without cutting content**, then shape (Presentation Forms-B + Lam-Alef ligatures) and reverse each wrapped line individually while preserving tags, placeholders (`{0}`, `%s`), and multi-word LTR tokens.
    - Always verify atlas glyph coordinate conventions (`top-down` vs `bottom-up`) against original game assets and inspect a rendered preview PNG (`read_file`) before deploying any font bundle.
 
-5. **Clean Publishing & Licensing**
+5. **Clean Installers, Publishing & Licensing**
    - Never commit or distribute copyrighted game binaries (`.assets`, `.bundle`, `.resS`, `.pak`, `.pck`) or extracted original English game dumps.
-   - Build distributable installers as local patchers that read the user's own legally installed files, and always use open-source **SIL OFL 1.1** fonts (such as `Amiri` or `Noto Naskh Arabic`) for public releases.
+   - Build distributable installers as **native zero-dependency Windows patchers (e.g., C# .NET Framework 4.x via `csc.exe`, NOT Python/PyInstaller)** that read the user's own legally installed files key-by-key (safe across stores, portable copies, and older/newer versions), auto-detect across all drives with manual folder/`.exe` pickers, and look up font assets by name.
+   - Always use open-source **SIL OFL 1.1** fonts (such as `Amiri` or `Noto Naskh Arabic`) for public releases, keep repos clean (no legacy installers/one-off scripts), and visually inspect a screenshot of the installer UI before releasing.

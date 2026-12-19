@@ -70,8 +70,11 @@ Read [arabic-rendering-and-fonts.md](./references/arabic-rendering-and-fonts.md)
    - Zero Tashkeel or pre-shaped glyphs in source `translations_ar/*.json`
    - Zero stray Latin characters in Arabic body text (if phonetic transliteration mode was chosen)
 
-### 7. Version-Agnostic Installer & Public Release
-When packaging for sharing/GitHub:
-- Never include `.assets`, `.bundle`, `.resS`, `.pak`, `backup/`, or `extracted_en/` in git (enforce via `.gitignore`).
-- Build a standalone local patcher (`Setup.exe`) that embeds only the OFL SDF font pack + `translations_ar/*.json`, reads the user's own game files locally, creates `ArabicPatch_Backup\`, and provides 1-click uninstall.
-- Verify install + uninstall SHA-256 roundtrip via CLI test before publishing.
+### 7. Version-Agnostic Native Installer & Clean Public Release
+Read [installer-and-ui-guide.md](./references/installer-and-ui-guide.md) when packaging for sharing/GitHub:
+- Never include `.assets`, `.bundle`, `.resS`, `.pak`, `*.exe`, `*.zip`, `backup/`, or `extracted_en/` in git (enforce via `.gitignore`).
+- Ship a **native C# (.NET Framework 4.x WinForms)** single-file setup (`csc.exe`, ~600–800 KB) — NOT Python/PyInstaller — embedding only `font_pack.bin` (OFL 1.1) + `translations/*.json` inside `patch_data.zip`.
+- Auto-detect across **all fixed drives and stores** (Steam + `libraryfolders.vdf`, Xbox Game Pass, GOG, Epic, portable copies) + provide manual **Folder** and **`.exe`** pickers.
+- Patch **key-by-key** from the user's own `EN_*` / target-slot assets (safe on older & newer versions) and look up font assets **by name** with PathID fallback.
+- Polish the WinForms UI (compact dark card, flat progress bar, single status line, pure Arabic RTL labels, no giant log box), inspect a real `--screenshot` PNG with `read_file`, and verify install + uninstall SHA-256 roundtrip via `--cli-test`.
+- Keep the GitHub repo clean (`src/`, `tools/`, `translations/`, `fonts/`, `docs/setup.png`), remove dead scripts/legacy installers and broken old releases, and write a concise, human-sounding `README.md`.
